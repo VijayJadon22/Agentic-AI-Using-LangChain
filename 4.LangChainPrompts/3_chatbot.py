@@ -6,9 +6,17 @@ load_dotenv()
 
 model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
+chat_history = []
+
 while True:
     user_input = input("You:")
-    if user_input == "exit":
+    if user_input.lower() == "exit":
         break
-    result = model.invoke(user_input)
+    if user_input.strip() == "":
+        continue
+    chat_history.append(f"User: {user_input}")
+    result = model.invoke(chat_history)
+    chat_history.append(f"AI: {result.content[0]['text']}")
     print(f"AI: {result.content[0]['text']}")
+
+print(chat_history)
