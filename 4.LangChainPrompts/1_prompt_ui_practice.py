@@ -1,7 +1,7 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 import streamlit as st
-from langchain_core.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate, load_prompt
 
 load_dotenv()
 
@@ -33,10 +33,17 @@ length_input = st.selectbox(
     ],
 )
 
-template=PromptTemplate
+template = load_prompt("template.json")
 
+# filling the placeholders
+prompt = template.invoke(
+    {
+        "paper_input": paper_input,
+        "style_input": style_input,
+        "length_input": length_input,
+    }
+)
 
 if st.button("Summarize"):
-    # result = model.invoke()
-    # st.write(result.content[0]["text"])
-    st.write("Hello")
+    result = model.invoke(prompt)
+    st.write(result.content[0]["text"])
